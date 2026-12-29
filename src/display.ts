@@ -102,6 +102,8 @@ const translate = (
 // Defines the range of fat/skinny, relative to the original width of the default head.
 const fatScale = (fatness: number) => 0.8 + 0.2 * fatness;
 
+const HAT_ACCESSORY_IDS = ["hat", "hat2", "hat3", "santa-hat"];
+
 type FeatureInfo = {
   name: Exclude<keyof FaceConfig, "fatness" | "teamColors">;
   positions: [null] | [number, number][];
@@ -117,10 +119,8 @@ const drawFeature = (
   if (!feature || !svgs[info.name]) {
     return;
   }
-  if (
-    ["hat", "hat2", "hat3", "santa-hat"].includes(face.accessories.id) &&
-    info.name == "hair"
-  ) {
+  let featureId = feature.id;
+  if (HAT_ACCESSORY_IDS.includes(face.accessories.id) && info.name == "hair") {
     if (
       [
         "afro",
@@ -143,9 +143,9 @@ const drawFeature = (
         "spike2",
         "spike3",
         "spike4",
-      ].includes(face.hair.id)
+      ].includes(featureId)
     ) {
-      face.hair.id = "short";
+      featureId = "short";
     } else if (
       [
         "blowoutFade",
@@ -154,16 +154,16 @@ const drawFeature = (
         "dreads",
         "fauxhawk-fade",
         "tall-fade",
-      ].includes(face.hair.id)
+      ].includes(featureId)
     ) {
-      face.hair.id = "short-fade";
+      featureId = "short-fade";
     } else {
       return;
     }
   }
 
   // @ts-expect-error
-  let featureSVGString = svgs[info.name][feature.id];
+  let featureSVGString = svgs[info.name][featureId];
   if (!featureSVGString) {
     return;
   }
@@ -194,7 +194,7 @@ const drawFeature = (
     if (position !== null) {
       // Special case, for the pinocchio nose it should not be centered but should stick out to the left or right
       let xAlign;
-      if (feature.id === "nose4" || feature.id === "pinocchio") {
+      if (featureId === "nose4" || featureId === "pinocchio") {
         // @ts-expect-error
         xAlign = feature.flip ? "right" : "left";
       } else {

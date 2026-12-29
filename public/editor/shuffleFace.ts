@@ -5,6 +5,8 @@ import { deleteFromDict, pickRandom } from "./utils";
 import { jerseyColorOptions } from "./defaultColors";
 import { deepCopy } from "../../src/utils";
 
+const HAT_ACCESSORY_IDS = ["hat", "hat2", "hat3", "santa-hat"];
+
 type GenerateOptions = Parameters<typeof generate>[1];
 
 export const shuffleEntireFace = (
@@ -68,7 +70,23 @@ export const shuffleEntireFace = (
     (faceConfigCopy as any).teamColors = pickRandom(jerseyColorOptions);
   }
 
+  const hairIdLocked = Boolean(
+    (faceConfigCopy["hair"] as Overrides | undefined)?.["id"],
+  );
+  const accessoriesIdUnlocked = !(
+    faceConfigCopy["accessories"] as Overrides | undefined
+  )?.["id"];
+
   const newFace = generate(faceConfigCopy, options);
+
+  if (
+    hairIdLocked &&
+    accessoriesIdUnlocked &&
+    HAT_ACCESSORY_IDS.includes(newFace.accessories.id)
+  ) {
+    newFace.accessories.id = "none";
+  }
+
   setFaceStore(newFace);
 };
 
