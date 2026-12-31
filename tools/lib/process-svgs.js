@@ -26,6 +26,10 @@ const processSVGs = async () => {
       const contents = fs.readFileSync(path.join(subfolder, file), "utf8");
       const result = await optimize(contents, {
         multipass: true,
+
+        // Write <path></path> rather than <path/>. display() inserts these with insertAdjacentHTML, and third party scripts (such as ad security scripts) can patch that to parse the string as HTML outside of an <svg>, where <path/> is not self-closing. Then each shape is nested inside the previous one, and does not render.
+        js2svg: { useShortTags: false },
+
         plugins: [
           {
             name: "preset-default",
