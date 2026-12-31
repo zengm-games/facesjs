@@ -25,6 +25,9 @@ export const features = [
 ] as const;
 export type Feature = (typeof features)[number];
 
+// Accessories that cover the hair, so display() simplifies or hides the hair style when wearing one
+export const hatIds: string[] = ["hat", "hat2", "hat3", "santa-hat"];
+
 export const races = ["white", "black", "brown", "asian"] as const;
 export type Race = (typeof races)[number];
 

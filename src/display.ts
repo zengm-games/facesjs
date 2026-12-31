@@ -2,6 +2,7 @@ import override from "./override.js";
 import svgs from "./svgs.js";
 import {
   defaultTeamColors,
+  hatIds,
   type FaceConfig,
   type Overrides,
   type TeamColors,
@@ -117,10 +118,8 @@ const drawFeature = (
   if (!feature || !svgs[info.name]) {
     return;
   }
-  if (
-    ["hat", "hat2", "hat3", "santa-hat"].includes(face.accessories.id) &&
-    info.name == "hair"
-  ) {
+  let featureId = feature.id;
+  if (hatIds.includes(face.accessories.id) && info.name == "hair") {
     if (
       [
         "afro",
@@ -143,9 +142,9 @@ const drawFeature = (
         "spike2",
         "spike3",
         "spike4",
-      ].includes(face.hair.id)
+      ].includes(featureId)
     ) {
-      face.hair.id = "short";
+      featureId = "short";
     } else if (
       [
         "blowoutFade",
@@ -154,16 +153,16 @@ const drawFeature = (
         "dreads",
         "fauxhawk-fade",
         "tall-fade",
-      ].includes(face.hair.id)
+      ].includes(featureId)
     ) {
-      face.hair.id = "short-fade";
+      featureId = "short-fade";
     } else {
       return;
     }
   }
 
   // @ts-expect-error
-  let featureSVGString = svgs[info.name][feature.id];
+  let featureSVGString = svgs[info.name][featureId];
   if (!featureSVGString) {
     return;
   }

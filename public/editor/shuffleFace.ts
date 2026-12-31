@@ -1,7 +1,7 @@
-import { FaceConfig, Overrides } from "../../src/common";
+import { FaceConfig, hatIds, Overrides } from "../../src/common";
 import { generate } from "../../src/generate";
 import { CombinedState, GallerySectionConfig } from "./types";
-import { deleteFromDict, pickRandom } from "./utils";
+import { deleteFromDict, getFromDict, pickRandom } from "./utils";
 import { jerseyColorOptions } from "./defaultColors";
 import { deepCopy } from "../../src/utils";
 
@@ -69,6 +69,19 @@ export const shuffleEntireFace = (
   }
 
   const newFace = generate(faceConfigCopy, options);
+
+  // Hats change or hide the hair style, so don't let a random hat override a locked hair style. Anything left in faceConfigCopy is locked.
+  const hairLocked = getFromDict(faceConfigCopy, "hair.id") !== null;
+  const accessoriesLocked =
+    getFromDict(faceConfigCopy, "accessories.id") !== null;
+  if (
+    hairLocked &&
+    !accessoriesLocked &&
+    hatIds.includes(newFace.accessories.id)
+  ) {
+    newFace.accessories.id = "none";
+  }
+
   setFaceStore(newFace);
 };
 
