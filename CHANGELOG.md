@@ -1,4 +1,4 @@
-# Dev
+# 5.0.5 (2026-12-30)
 
 - Use explicit closing tags in the compiled SVGs (`<path></path>` rather than `<path/>`). This fixes missing facial features, such as pupils, on pages with third party scripts that intercept `insertAdjacentHTML` and parse the SVGs as HTML.
 
