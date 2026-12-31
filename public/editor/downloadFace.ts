@@ -59,7 +59,12 @@ export const downloadFacePng = async (wrapper: HTMLDivElement) => {
 };
 
 export const downloadFaceSvg = (wrapper: HTMLDivElement) => {
-  const blob = new Blob([wrapper.innerHTML], { type: "image/svg+xml" });
+  const svg = wrapper.children[0].cloneNode(true) as SVGSVGElement;
+  // Without a namespace, browsers parse the exported file as generic XML instead of SVG
+  svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  const svgString = svg.outerHTML;
+
+  const blob = new Blob([svgString], { type: "image/svg+xml" });
   downloadBlob(blob, `facesjs-${getCurrentTimestampAsString()}.svg`);
 };
 
